@@ -1,6 +1,6 @@
 {
   "name": "federation-address-server",
-  "version": "0.1.0-incomplete",
+  "version": "1.0.0",
   "description": "SEP-0002 Stellar Federation address lookup server",
   "main": "server.js",
   "scripts": {
