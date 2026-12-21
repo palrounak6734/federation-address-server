@@ -1,0 +1,15 @@
+{
+  "name": "federation-address-server",
+  "version": "0.1.0-incomplete",
+  "description": "SEP-0002 Stellar Federation address lookup server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.0.0",
+    "express": "^4.21.0",
+    "cors": "^2.8.5"
+  }
+}
