@@ -1,33 +1,29 @@
-# 10. Federation Address Server (SEP-0002)
+# Federation Address Server (SEP-0002)
 
-> **Status:** Incomplete / Starter Project (Intentional TODOs for developers to complete)  
-> **Network:** Stellar Testnet (`https://horizon-testnet.stellar.org`)  
-> **Faucet:** `https://friendbot.stellar.org?addr=<PUBLIC_KEY>`
+A **SEP-0002 Stellar Federation Server** mapping human-readable addresses (such as `alice*example.local`) to Stellar public keys and optional memos. Supports forward and reverse lookups, serves `/.well-known/stellar.toml`, provides dynamic registration, and persists entries to JSON.
 
-## Overview
-Minimal Stellar Federation server mapping human-readable addresses like `alice*example.local` to Stellar public keys.
+## Features
+- Forward lookup (`type=name`) and reverse lookup (`type=id`) on `GET /federation`
+- Serves a valid `/.well-known/stellar.toml` with `NETWORK_PASSPHRASE` and `FEDERATION_SERVER`
+- Dynamic address registration via `POST /api/register` with format and Ed25519 key validation plus duplicate detection
+- Persists registered records in `directory.json`
 
 ## Project Structure
-- `server.js`
-- `package.json`
+- `server.js` — Express SEP-0002 server and JSON directory storage
+- `package.json` — Project dependencies and scripts
 
 ## Setup & Run
 ```bash
 npm install
 npm start
 ```
+Server listens on `http://localhost:3110`.
 
-## Incomplete Parts / Known Issues (Developer Tasks)
-Please inspect the codebase and resolve the following items to complete this project:
+## API Endpoints
+- `GET /federation?q=alice*example.local&type=name` — Forward lookup
+- `GET /federation?q=G...&type=id` — Reverse lookup
+- `GET /.well-known/stellar.toml` — Stellar TOML discovery file
+- `POST /api/register` — Body: `{ "stellar_address": "bob*example.local", "account_id": "G...", "memo_type": "text", "memo": "bob" }`
 
-1. **Implement reverse lookup (`type=id`)** — `server.js`
-   - Find a directory record matching `account_id === q` and return `stellar_address`.
-2. **Complete `/.well-known/stellar.toml`** — `server.js`
-   - Return valid TOML containing `FEDERATION_SERVER` and Testnet `NETWORK_PASSPHRASE`.
-3. **Add dynamic registration API** — `server.js`
-   - Create `POST /api/register` with Stellar key validation and duplicate-name rejection.
-4. **Persist directory to JSON/SQLite** — `server.js`
-   - Replace the hardcoded in-memory `directory` object.
-
-## Optional Stretch Goals
-- Add basic UI to search and register federation addresses
+## Network
+- **Passphrase:** `Test SDF Network ; September 2015`
